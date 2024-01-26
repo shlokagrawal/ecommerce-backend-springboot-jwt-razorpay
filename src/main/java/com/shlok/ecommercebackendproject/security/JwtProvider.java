@@ -10,7 +10,7 @@ import java.util.Date;
 
 @Service
 public class JwtProvider {
-    SecretKey key= Keys.hmacShaKeyFor(JwtConstant.SECRET_KEY.getBytes());
+    private SecretKey key= Keys.hmacShaKeyFor(JwtConstant.SECRET_KEY.getBytes());
 
     // to generate jwt.
     public String generateToken(Authentication authentication) {
