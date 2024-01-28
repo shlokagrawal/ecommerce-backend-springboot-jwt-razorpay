@@ -15,12 +15,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/orders")
-public class OrderController {
+public class UserOrderController {
 
     private OrderService orderService;
     private UserService userService;
 
-    public OrderController(OrderService orderService,UserService userService) {
+    public UserOrderController(OrderService orderService,UserService userService) {
         this.orderService=orderService;
         this.userService=userService;
     }
@@ -30,7 +30,7 @@ public class OrderController {
                                                     @RequestHeader("Authorization")String jwt) throws UserException {
         User user = userService.findUserProfileByJwt(jwt);
         Order order = orderService.createOrder(user, shippingAddress);
-        return new ResponseEntity<Order>(order, HttpStatus.OK);
+        return new ResponseEntity<Order>(order, HttpStatus.ACCEPTED);
     }
 
     @GetMapping("/user")
@@ -38,7 +38,7 @@ public class OrderController {
                                                                 String jwt) throws OrderException, UserException{
         User user = userService.findUserProfileByJwt(jwt);
         List<Order> orders = orderService.usersOrderHistory(user.getId());
-        return new ResponseEntity<>(orders,HttpStatus.ACCEPTED);
+        return new ResponseEntity<>(orders,HttpStatus.OK);
     }
 
     @GetMapping("/{orderId}")
@@ -46,6 +46,6 @@ public class OrderController {
     String jwt) throws OrderException, UserException{
         User user = userService.findUserProfileByJwt(jwt);
         Order orders = orderService.findOrderById(orderId);
-        return new ResponseEntity<>(orders,HttpStatus.ACCEPTED);
+        return new ResponseEntity<>(orders,HttpStatus.OK);
     }
 }

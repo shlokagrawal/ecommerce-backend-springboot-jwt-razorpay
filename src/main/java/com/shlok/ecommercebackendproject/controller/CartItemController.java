@@ -27,7 +27,7 @@ public class CartItemController {
     public ResponseEntity<ApiResponse> deleteCartItemHandler(@PathVariable Long cartItemId, @RequestHeader("Authorization")String jwt) throws UserException, CartItemException {
         User user = userService.findUserProfileByJwt(jwt);
         cartItemService.removeCartItem(user.getId(), cartItemId);
-        ApiResponse apiResponse = new ApiResponse("Item Remove From Cart",true);
+        ApiResponse apiResponse = new ApiResponse("Item Removed From Cart",true);
         return new ResponseEntity<ApiResponse>(apiResponse, HttpStatus.ACCEPTED);
     }
 

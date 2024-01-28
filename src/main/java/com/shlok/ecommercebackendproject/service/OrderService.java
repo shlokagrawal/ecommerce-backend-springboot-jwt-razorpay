@@ -23,9 +23,9 @@ public interface OrderService {
 	
 	public Order deliveredOrder(Long orderId) throws OrderException;
 	
-	public Order cancledOrder(Long orderId) throws OrderException;
+	public Order cancelledOrder(Long orderId) throws OrderException;
 	
-	public List<Order>getAllOrders();
+	public List<Order> getAllOrders();
 	
 	public void deleteOrder(Long orderId) throws OrderException;
 	

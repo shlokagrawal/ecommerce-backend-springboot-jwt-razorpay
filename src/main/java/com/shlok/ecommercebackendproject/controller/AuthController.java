@@ -6,6 +6,7 @@ import com.shlok.ecommercebackendproject.repository.UserRepository;
 import com.shlok.ecommercebackendproject.request.LoginRequest;
 import com.shlok.ecommercebackendproject.response.AuthResponse;
 import com.shlok.ecommercebackendproject.security.JwtProvider;
+import com.shlok.ecommercebackendproject.service.CartService;
 import com.shlok.ecommercebackendproject.service.CustomUserDetails;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -29,12 +30,14 @@ public class AuthController {
     private PasswordEncoder passwordEncoder;
     private JwtProvider JwtProvider;
     private CustomUserDetails customUserDetails;
+    private CartService cartService;
 
-    public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder,  JwtProvider JwtProvider, CustomUserDetails customUserDetails) {
+    public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder,  JwtProvider JwtProvider, CustomUserDetails customUserDetails, CartService cartService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.JwtProvider = JwtProvider;
         this.customUserDetails = customUserDetails;
+        this.cartService = cartService;
     }
 
     @PostMapping("/signup")
@@ -58,6 +61,8 @@ public class AuthController {
         newUser.setLastName(lastName);
 
         User savedUser = userRepository.save(newUser);
+
+        cartService.createCart(savedUser); // create cart for new user.
 
         Authentication authentication = new UsernamePasswordAuthenticationToken(savedUser.getEmail(), savedUser.getPassword());
         SecurityContextHolder.getContext().setAuthentication(authentication);
