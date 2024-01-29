@@ -5,12 +5,12 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-//@Embeddable
-//@Getter
-//@Setter
-//@NoArgsConstructor
-//@AllArgsConstructor
-public class PaymentDetails extends BaseModel{
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class PaymentDetails {
     private String paymentMethod;
     private String status;
     private String paymentId;

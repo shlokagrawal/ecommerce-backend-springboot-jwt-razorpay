@@ -12,7 +12,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class AddItemRequest {
     private Long productId;
-    private Integer quantity;
+    private int quantity;
     private String size;
     private Integer price;
 }

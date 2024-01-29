@@ -34,8 +34,8 @@ public class Order extends BaseModel{
     @OneToOne
     private Address shippingAddress;
 
-//    @Embedded
-//    private PaymentDetails paymentDetails=new PaymentDetails();
+    @Embedded
+    private PaymentDetails paymentDetails=new PaymentDetails();
 
     private double totalPrice;
 
