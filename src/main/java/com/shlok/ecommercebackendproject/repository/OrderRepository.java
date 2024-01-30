@@ -11,9 +11,5 @@ import java.util.List;
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
-    List<Order> findAllByUser_Id(Long userId); // This is not similar with sir's code.
-
-    // sir's equivalent code is below. But I don't think we will need different queries for different orderStatus.
-//    @Query("SELECT o FROM Order o WHERE o.user.id = :userId AND (o.orderStatus = PLACED OR o.orderStatus = CONFIRMED OR o.orderStatus = SHIPPED OR o.orderStatus = DELIVERED)")
-//    public List<Order> getUsersOrders(@Param("userId") Long userId);
+    List<Order> findAllByUser_Id(Long userId);
 }

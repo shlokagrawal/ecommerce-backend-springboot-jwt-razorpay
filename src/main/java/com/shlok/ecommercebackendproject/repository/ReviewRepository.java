@@ -9,5 +9,4 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
 
     List<Review> findAllByProduct_Id(Long productId);
 
-    // this is not similar with sir's code.
 }

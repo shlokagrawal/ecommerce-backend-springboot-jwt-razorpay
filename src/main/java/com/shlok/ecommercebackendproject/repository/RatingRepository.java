@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface RatingRepository extends JpaRepository<Rating, Long> {
     List<Rating> findAllByProduct_Id(Long productId);
-    // this is not similar with sir's code.
+    
 }

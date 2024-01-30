@@ -61,8 +61,6 @@ public class CartServiceImplementation implements CartService{
         }
 
         return "Item added to cart";
-
-        // this is not similar with sir's code.
     }
 
     @Override

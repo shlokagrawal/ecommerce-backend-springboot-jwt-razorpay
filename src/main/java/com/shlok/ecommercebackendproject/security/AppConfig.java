@@ -37,9 +37,7 @@ public class AppConfig {
 
                         cfg.setAllowedOrigins(Arrays.asList(
 
-                                        "http://localhost:3000", // react frontend access through port 3000.
-                                        "http://localhost:4200" // angular frontend access through port 4200.
-
+                                        "http://localhost:3000" // react frontend access through port 3000.
                                 )
                         );
                         //cfg.setAllowedMethods(Arrays.asList("GET", "POST","DELETE","PUT"));
